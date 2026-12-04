@@ -82,48 +82,56 @@ A feature is considered done when:
 - Changes are committed and pushed to the GitHub repository.
 - The application builds and runs without errors.
 
-## Backend Setup (Lab 3 – R2)
+## Backend Setup
 
-### Firebase Configuration
+### Firebase Project
+
+The application uses a Firebase cloud project:
 
 - Project ID: `lostandfound-d060c`
 - Plan: Spark (free tier).
 - Authentication: Email/Password enabled.
 - Database: Cloud Firestore.
-- Instructor: `mateusz.kawulok2@wsb.edu.pl` invited with Viewer access (acceptance pending).
+- Instructor access: `mateusz.kawulok2@wsb.edu.pl` invited with Viewer permissions.
 
-### Backend Files
+### Backend Configuration
 
 The repository includes:
 
-- `firebase.json` – Firebase and Emulator configuration.
+- `firebase.json` – Firebase configuration and Emulator Suite settings.
 - `.firebaserc` – Firebase project configuration.
-- `firestore.rules` – Database security rules.
-- `functions/src/index.ts` – Server-side validation logic.
-- `functions/package.json` – Functions dependencies and scripts.
+- `firestore.rules` – Firestore security rules.
+- `functions/src/index.ts` – Server-side item validation.
+- `functions/package.json` – Cloud Functions dependencies.
 - `functions/tsconfig.json` – TypeScript configuration.
 
-### Firestore Collections
+### Database
 
-- `items` – Lost and found items.
-- `categories` – Reference categories.
-- `claims` – Item claims.
+The Firestore project contains three collections:
 
-Available categories: accessories, clothing, documents and electronics.
+- `items` – lost and found items.
+- `categories` – reference categories.
+- `claims` – item claims.
 
-### Server-side Logic
+The reference categories include accessories, clothing, documents and electronics.
 
-The `validateItem` Cloud Function checks pending items for duplicate titles belonging to the same user within 24 hours.
+Four test accounts are available in Firebase Authentication. Test credentials are shared separately.
 
-The function source is included in the repository but is not deployed to production. Cloud Functions deployment requires the Blaze plan.
+### Server-side Validation
+
+The `validateItem` Cloud Function checks for duplicate item titles belonging to the same user within 24 hours.
+
+The function source is included in the repository. It has not been deployed to production because Cloud Functions deployment requires the Blaze plan.
 
 ### How to Run
 
-1. Install Node.js and the Firebase CLI.
-2. Clone the repository.
-3. Open the project in Android Studio.
-4. Open the Firebase project `lostandfound-d060c`.
-5. Verify that Email/Password Authentication and Cloud Firestore are enabled.
-6. Run the Android application using its current Firebase configuration.
+1. Clone the GitHub repository.
+2. Open the project in Android Studio.
+3. Sign in to the Firebase Console using an account with project access.
+4. Open the `lostandfound-d060c` Firebase project.
+5. Verify that Email/Password Authentication is enabled.
+6. Verify that Cloud Firestore is available and contains the required collections.
+7. Check the Firestore security rules against the repository's `firestore.rules`.
+8. Build and run the Android application.
 
-**Known limitations:** Automated seed data for two test users, complete setup instructions and automatic Debug/Release environment selection are still pending.
+The project currently uses the Firebase cloud configuration. Automated database seeding and automatic Debug/Release environment selection remain to be completed.
