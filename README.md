@@ -81,3 +81,48 @@ A feature is considered done when:
 - Firestore security rules protect data access.
 - Changes are committed and pushed to the GitHub repository.
 - The application builds and runs without errors.
+
+Backend Setup (Lab 3 – R2)
+
+Firebase Project
+Project ID: lostandfound-d060c
+Plan: Spark (free tier).
+Authentication: Email/Password enabled.
+Database: Cloud Firestore.
+The professor has been invited with Viewer access. Invitation acceptance is pending.
+
+Backend Configuration
+
+The repository contains:
+firebase.json – Firebase and Emulator Suite configuration.
+.firebaserc – Firebase project configuration.
+firestore.rules – Firestore security rules.
+functions/src/index.ts – Server-side validation logic.
+functions/package.json – Cloud Functions dependencies and scripts.
+functions/package-lock.json – Locked dependencies.
+functions/tsconfig.json – TypeScript configuration.
+
+Firestore Data
+
+The Firestore database contains:
+items – lost and found items.
+categories – reference categories.
+claims – item claims.
+Current categories include accessories, clothing, documents and electronics.
+
+Server-side Validation
+The validateItem Cloud Function checks pending items for duplicate titles belonging to the same user within 24 hours.
+The function confirms the first item and rejects duplicates.
+Note: The function source is included in the repository but is not deployed to production. Cloud Functions deployment requires the Blaze plan.
+
+How to Run
+Install Node.js and the Firebase CLI.
+
+Clone the repository.
+Open the project in Android Studio.
+Sign in to the Firebase Console and open the lostandfound-d060c project.
+Check that Email/Password Authentication is enabled.
+Check that Cloud Firestore is available.
+Open the Android application and run it using its current Firebase configuration.
+
+Current limitations: Automated seed data for two test users, complete fresh-project setup instructions and automatic Debug/Release Firebase configuration still need to be implemented and tested.
