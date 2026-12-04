@@ -24,6 +24,10 @@ data class LostFoundItem(
 
     val dateOccurred: Timestamp? = null,
 
+    val status: String = "pending",
+
+    val rejectReason: String? = null,
+
     val createdAt: Timestamp? = null,
 
     val updatedAt: Timestamp? = null

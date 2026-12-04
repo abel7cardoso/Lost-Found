@@ -44,7 +44,9 @@ class FirebaseLostFoundRepository(
             trySend(items)
         }
 
-        awaitClose { listener.remove() }
+        awaitClose {
+            listener.remove()
+        }
     }
 
     override fun observeMyClaims(): Flow<List<ItemClaim>> = callbackFlow {
@@ -70,7 +72,9 @@ class FirebaseLostFoundRepository(
                 trySend(claims)
             }
 
-        awaitClose { listener.remove() }
+        awaitClose {
+            listener.remove()
+        }
     }
 
     override suspend fun submitClaim(item: LostFoundItem): Result<Unit> =
@@ -130,6 +134,8 @@ class FirebaseLostFoundRepository(
                 "categoryName" to item.categoryName,
                 "itemType" to item.itemType,
                 "dateOccurred" to item.dateOccurred,
+                "status" to "pending",
+                "rejectReason" to null,
                 "createdAt" to FieldValue.serverTimestamp(),
                 "updatedAt" to FieldValue.serverTimestamp()
             )
@@ -164,6 +170,8 @@ class FirebaseLostFoundRepository(
                 "categoryName" to item.categoryName,
                 "itemType" to item.itemType,
                 "dateOccurred" to item.dateOccurred,
+                "status" to "pending",
+                "rejectReason" to null,
                 "updatedAt" to FieldValue.serverTimestamp()
             )
 

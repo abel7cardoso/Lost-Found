@@ -1,6 +1,7 @@
 
 package com.abel.lostandfound.data
 
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -9,7 +10,9 @@ import kotlinx.coroutines.tasks.await
 
 class FirebaseAuthRepository : AuthRepository {
 
-    private val auth = Firebase.auth
+    private val auth = FirebaseAuth.getInstance().also {
+        android.util.Log.d("AUTH_CHECK", "Auth instance created")
+    }
 
     private val _isLoggedIn = MutableStateFlow(auth.currentUser != null)
     override val isLoggedIn: StateFlow<Boolean> = _isLoggedIn
