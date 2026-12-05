@@ -22,8 +22,6 @@ fun HomeScreen(
     val state by homeViewModel.uiState.collectAsState()
 
     var itemToDelete by remember { mutableStateOf<LostFoundItem?>(null) }
-
-    // E1: Search
     var searchQuery by remember { mutableStateOf("") }
 
     LaunchedEffect(state.message) {
@@ -33,15 +31,18 @@ fun HomeScreen(
         }
     }
 
-    // E1: Filter by title and location, ignoring letter case
     val filteredItems = state.items.filter { item ->
         item.title.contains(searchQuery, ignoreCase = true) ||
                 item.location.contains(searchQuery, ignoreCase = true)
     }
 
-    // E7: Statistics calculated from all items
-    val lostCount = state.items.count { it.itemType.equals("lost", ignoreCase = true) }
-    val foundCount = state.items.count { it.itemType.equals("found", ignoreCase = true) }
+    val lostCount = state.items.count {
+        it.itemType.equals("lost", ignoreCase = true)
+    }
+
+    val foundCount = state.items.count {
+        it.itemType.equals("found", ignoreCase = true)
+    }
 
     Scaffold { padding ->
         Column(
@@ -103,10 +104,7 @@ fun HomeScreen(
                             .padding(vertical = 4.dp)
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
-                            Text(
-                                "Someone thinks this item is theirs:",
-                                style = MaterialTheme.typography.bodyMedium
-                            )
+                            Text("Someone thinks this item is theirs:")
 
                             Text(
                                 claim.itemTitle,
@@ -126,7 +124,6 @@ fun HomeScreen(
                 style = MaterialTheme.typography.titleLarge
             )
 
-            // E7: Statistics header
             Spacer(modifier = Modifier.height(8.dp))
 
             Row(
@@ -158,7 +155,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // E1: Search field
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
@@ -176,7 +172,6 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // E3: Different empty and no-results messages
             when {
                 state.isLoading -> {
                     CircularProgressIndicator()
@@ -224,6 +219,30 @@ fun HomeScreen(
                                             }
                                         )
                                     }
+
+                                    Spacer(modifier = Modifier.height(6.dp))
+
+                                    val statusColor = when (item.status.lowercase()) {
+                                        "confirmed" -> MaterialTheme.colorScheme.primary
+                                        "rejected" -> MaterialTheme.colorScheme.error
+                                        else -> MaterialTheme.colorScheme.tertiary
+                                    }
+
+                                    Text(
+                                        "Status: ${item.status.replaceFirstChar { it.uppercase() }}",
+                                        color = statusColor,
+                                        style = MaterialTheme.typography.labelLarge
+                                    )
+
+                                    if (item.status.equals("rejected", ignoreCase = true)) {
+                                        Text(
+                                            "Reason: ${item.rejectReason ?: "No reason provided"}",
+                                            color = MaterialTheme.colorScheme.error,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                    }
+
+                                    Spacer(modifier = Modifier.height(6.dp))
 
                                     Text("Location: ${item.location}")
                                     Text("Category: ${item.categoryName}")
